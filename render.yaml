@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: goldmind-ai-exception-engine
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: GOLDMIND_ACCESS_TOKEN
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://vanrooyenmorne68-maker.github.io
